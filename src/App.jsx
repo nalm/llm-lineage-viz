@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Header } from './components/Header.jsx'
 import { FilterBar } from './components/FilterBar.jsx'
 import { Timeline } from './components/Timeline.jsx'
@@ -5,10 +6,11 @@ import { LineageGraph } from './components/LineageGraph.jsx'
 import { DetailPanel } from './components/DetailPanel.jsx'
 import { Legend } from './components/Legend.jsx'
 import { useVizStore } from './store/useVizStore.js'
+import { useIsMobile } from './lib/useMediaQuery.js'
 
 function SectionLabel({ children }) {
   return (
-    <div className="shrink-0 px-5 pt-2.5 text-[10px] font-extrabold uppercase tracking-wider text-ink-soft/60 md:px-8">
+    <div className="shrink-0 px-3 pt-2.5 text-[10px] font-extrabold uppercase tracking-wider text-ink-soft/60 md:px-8">
       {children}
     </div>
   )
@@ -16,17 +18,24 @@ function SectionLabel({ children }) {
 
 export default function App() {
   const view = useVizStore((s) => s.view)
+  const setView = useVizStore((s) => s.setView)
   const selectedId = useVizStore((s) => s.selectedId)
   const clearSelect = useVizStore((s) => s.clearSelect)
+  const isMobile = useIsMobile()
 
-  const showTimeline = view === 'both' || view === 'timeline'
-  const showGraph = view === 'both' || view === 'graph'
+  // 모바일에서는 '동시 보기' 대신 단일 뷰로 강제 (화면이 너무 쪼개짐 방지)
+  useEffect(() => {
+    if (isMobile && view === 'both') setView('graph')
+  }, [isMobile, view, setView])
+
+  const showTimeline = view === 'timeline' || (view === 'both' && !isMobile)
+  const showGraph = view === 'graph' || (view === 'both' && !isMobile)
 
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-paper text-ink">
       <Header />
 
-      <div className="shrink-0 border-b-2 border-ink/10 bg-white/50 px-5 py-3 md:px-8">
+      <div className="shrink-0 border-b-2 border-ink/10 bg-white/50 px-3 py-2.5 md:px-8 md:py-3">
         <FilterBar />
       </div>
 
@@ -54,7 +63,6 @@ export default function App() {
           )}
         </main>
 
-        {/* 데스크톱: 우측 고정 패널 */}
         {selectedId && (
           <aside className="hidden w-[340px] shrink-0 md:block">
             <DetailPanel />
@@ -62,7 +70,7 @@ export default function App() {
         )}
       </div>
 
-      {/* 모바일: 오버레이 패널 */}
+      {/* 모바일: 사이드 패널 오버레이 */}
       {selectedId && (
         <div
           className="fixed inset-0 z-30 bg-black/30 md:hidden"
@@ -77,9 +85,9 @@ export default function App() {
         </div>
       )}
 
-      <footer className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t-2 border-ink/10 bg-white/50 px-5 py-2.5 md:px-8">
+      <footer className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t-2 border-ink/10 bg-white/50 px-3 py-2 md:px-8 md:py-2.5">
         <Legend />
-        <span className="text-[10px] text-ink-soft/60">
+        <span className="hidden text-[10px] text-ink-soft/60 sm:inline">
           출처: deep-research-report.md 기반 · 공식 문서에 없는 값은 미지정
         </span>
       </footer>

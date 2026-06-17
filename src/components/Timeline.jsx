@@ -22,7 +22,7 @@ export function Timeline() {
   )
 
   return (
-    <div className="h-full overflow-auto px-4 py-3 md:px-6">
+    <div className="h-full overflow-auto px-3 py-3 md:px-6">
       <div className="flex min-w-max gap-3 pb-2">
         {years.map((year) => {
           const models = MODELS.filter((m) => m.year === year)

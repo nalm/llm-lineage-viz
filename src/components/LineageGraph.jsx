@@ -13,6 +13,7 @@ import { layoutGraph } from '../lib/layout.js'
 import { isModelVisible } from '../lib/filter.js'
 import { familyColor } from '../theme.js'
 import { useShallow } from 'zustand/react/shallow'
+import { useIsMobile } from '../lib/useMediaQuery.js'
 import { useVizStore } from '../store/useVizStore.js'
 import { ModelNode } from './ModelNode.jsx'
 
@@ -21,6 +22,7 @@ const nodeTypes = { model: ModelNode }
 export function LineageGraph() {
   const selectedId = useVizStore((s) => s.selectedId)
   const select = useVizStore((s) => s.select)
+  const isMobile = useIsMobile()
   const filterState = useVizStore(
     useShallow((s) => ({
       activeFamilies: s.activeFamilies,
@@ -102,14 +104,16 @@ export function LineageGraph() {
     >
       <Background color="#d8d3c7" gap={22} size={1.5} />
       <Controls showInteractive={false} />
-      <MiniMap
-        pannable
-        zoomable
-        nodeColor={(n) => familyColor(n.data?.model?.family ?? 'root')}
-        nodeStrokeWidth={0}
-        maskColor="rgba(250,249,246,0.7)"
-        className="!rounded-lg !border-2 !border-ink/10"
-      />
+      {!isMobile && (
+        <MiniMap
+          pannable
+          zoomable
+          nodeColor={(n) => familyColor(n.data?.model?.family ?? 'root')}
+          nodeStrokeWidth={0}
+          maskColor="rgba(250,249,246,0.7)"
+          className="!rounded-lg !border-2 !border-ink/10"
+        />
+      )}
     </ReactFlow>
   )
 }
