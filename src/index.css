@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system,
+    BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Pretendard Variable", "Pretendard", system-ui, sans-serif;
+
+  --color-paper: #faf9f6;
+  --color-ink: #16161a;
+  --color-ink-soft: #5b5b66;
+  --color-line: #e7e5dd;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* React Flow 보정 */
+.react-flow__node {
+  font-family: var(--font-sans);
+}
+.react-flow__attribution {
+  background: transparent !important;
+}
+
+/* 스크롤바 */
+::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d6d3ca;
+  border-radius: 9999px;
+  border: 2px solid var(--color-paper);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b8b4a8;
+}
